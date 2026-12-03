@@ -465,6 +465,24 @@
       }
     }
 
+    async function deleteDetail() {
+      if (!selectedItem) return;
+      const ok = confirm(`"${selectedItem.name}" 시설을 DB에서 정말 삭제할까요?`);
+      if (!ok) return;
+
+      const res = await fetch(`/api/locations/${selectedItem.id}`, {
+        method: "DELETE"
+      });
+      if (res.ok) {
+        alert("시설이 삭제되었습니다.");
+        closeDetail();
+        fetchLocations();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        alert(err.detail || "삭제 중 오류가 발생했습니다.");
+      }
+    }
+
     // 8. 신규 시설 등록
     function toggleAddMode() {
       isAddMode = !isAddMode;
