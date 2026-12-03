@@ -174,13 +174,13 @@
       </div>
     </div>
 
-    <textarea class="note-input" id="dNote" placeholder="현장 특이사항이나 수정 메모를 입력하세요..."></textarea>
+    <textarea class="note-input" id="dNote" placeholder="현장 특이사항이나 수정 메모 입력..."></textarea>
 
     <div class="detail-actions">
       <a class="btn btn-outline" id="dNaviLink" href="#" target="_blank">카카오맵 길찾기</a>
+      <button class="btn" style="background:#fee2e2; color:#b91c1c;" onclick="deleteDetail()">삭제</button>
       <button class="btn btn-primary" onclick="saveDetail()">DB에 저장</button>
     </div>
-  </div>
 
   <!-- 신규 시설 등록 모달 -->
   <div class="modal-backdrop" id="createModal">
