@@ -130,6 +130,21 @@ def create_location(payload: CreatePayload):
         return {"id": new_id, "success": True}
     finally:
         conn.close()
+
+# 4. 시설 삭제 API
+@app.delete("/api/locations/{item_id}")
+def delete_location(item_id: int):
+    conn = get_db()
+    try:
+        with conn.cursor() as cursor:
+            sql = f"DELETE FROM {TABLE_NAME} WHERE id = %s"
+            cursor.execute(sql, (item_id,))
+            if cursor.rowcount == 0:
+                raise HTTPException(status_code=404, detail="삭제할 시설을 찾을 수 없습니다.")
+        conn.commit()
+        return {"success": True, "deleted_id": item_id}
+    finally:
+        conn.close()
         
         
 import requests  # requirements.txt에도 'requests' 한 줄 추가 필요
